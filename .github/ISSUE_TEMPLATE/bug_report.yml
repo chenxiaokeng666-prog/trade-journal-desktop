@@ -1,0 +1,34 @@
+name: Bug report
+description: A number is wrong, an import fails, or the app misbehaves
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Import a Bybit Closed P&L export\n2. Open Dashboard → Breakdown → Weekday\n3. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: [CSV import, Exchange API import, Dashboard numbers, Trades and notes, Screenshots, Settings / theme, Installer]
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sample rows
+      description: For import problems, paste the header line and one or two rows with prices and ids changed. Never paste API keys.
+      render: csv
+  - type: input
+    id: version
+    attributes:
+      label: App version and Windows version
+      placeholder: v1.0.0 on Windows 11 24H2

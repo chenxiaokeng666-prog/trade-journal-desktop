@@ -1,0 +1,24 @@
+name: Feature request
+description: A new import format, statistic, view or workflow
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What question should the journal answer?
+      description: Describe the review or analysis question it helps with.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How it could work
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: It keeps data on the user's machine (no cloud account, no telemetry)
+          required: true
+        - label: It needs at most read-only exchange access
+          required: true
