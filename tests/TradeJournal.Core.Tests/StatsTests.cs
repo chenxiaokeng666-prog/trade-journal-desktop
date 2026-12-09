@@ -97,7 +97,7 @@ public class StatsTests
         var s = JournalStats.Summarize([T(50, 0, mfe: 100, mae: 20), T(-10, 1, mfe: 40, mae: 30), T(5, 2)]);
         Assert.Equal(70m, s.AverageMfe);
         Assert.Equal(25m, s.AverageMae);
-        Assert.Equal(decimal.Round((0.5m + -0.25m) / 2, 4), s.AverageCapture);
+        Assert.Equal(0.5m, s.AverageCapture); // winners only
         Assert.Equal(2, s.TradesWithExcursion);
     }
 

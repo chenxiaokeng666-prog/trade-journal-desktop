@@ -95,7 +95,7 @@ public sealed partial class DashboardViewModel(TradeRepository repository, Setti
         Tiles.Add(new Tile("Expectancy", Fmt.R(s.ExpectancyR), s.TradesWithRisk == 0 ? "add risk to see R" : $"{Fmt.Money(s.Expectancy, cur)} per trade · {s.TradesWithRisk} with risk", "IconScale", Math.Sign(s.ExpectancyR ?? 0)));
         Tiles.Add(new Tile("Profit factor", s.ProfitFactor is { } pf ? pf.ToString("0.00", Fmt.Culture) : "—", $"avg win {Fmt.Money(s.AverageWin, cur)} · loss {Fmt.Money(s.AverageLoss, cur)}", "IconCount", 0));
         Tiles.Add(new Tile("Max drawdown", Fmt.Money(-s.MaxDrawdown, cur), $"streaks {s.LongestWinStreak} W / {s.LongestLossStreak} L", "IconDrawdown", s.MaxDrawdown > 0 ? -1 : 0));
-        Tiles.Add(new Tile("MFE / MAE", s.TradesWithExcursion == 0 ? "—" : $"{Fmt.Money(s.AverageMfe, cur)} / {Fmt.Money(s.AverageMae, cur)}", s.AverageCapture is { } c ? $"kept {c:P0} of the best open profit" : "add MFE/MAE per trade", "IconExcursion", 0));
+        Tiles.Add(new Tile("MFE / MAE", s.TradesWithExcursion == 0 ? "—" : $"{Fmt.Money(s.AverageMfe, cur)} / {Fmt.Money(s.AverageMae, cur)}", s.AverageCapture is { } c ? $"winners kept {c:P0} of their best open profit" : "add MFE/MAE per trade", "IconExcursion", 0));
     }
 
     private static void Reset(ObservableCollection<string> target, IEnumerable<string> items)

@@ -42,7 +42,10 @@ public sealed record Summary
     public decimal? AverageMfe { get; init; }
     public decimal? AverageMae { get; init; }
 
-    /// <summary>Average share of MFE kept at exit, over trades with MFE.</summary>
+    /// <summary>
+    /// Average share of MFE kept at exit, over <b>winning</b> trades with MFE. Losers are left out: a loser's ratio
+    /// says nothing about exit quality and a tiny MFE makes it explode.
+    /// </summary>
     public decimal? AverageCapture { get; init; }
 
     public int TradesWithExcursion { get; init; }
@@ -83,7 +86,7 @@ public static class JournalStats
         var withR = list.Where(t => t.RMultiple.HasValue).ToList();
         var withMfe = list.Where(t => t.Mfe.HasValue).ToList();
         var withMae = list.Where(t => t.Mae.HasValue).ToList();
-        var withCapture = list.Where(t => t.Capture.HasValue).ToList();
+        var withCapture = list.Where(t => t.Capture.HasValue && t.Outcome == TradeOutcome.Win).ToList();
         var decided = wins.Count + losses.Count;
         var (winStreak, lossStreak) = Streaks(list);
 
