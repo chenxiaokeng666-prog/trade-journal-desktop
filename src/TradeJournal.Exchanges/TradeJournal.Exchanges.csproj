@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>TradeJournal.Exchanges</RootNamespace>
+    <Description>Read-only history import from Bybit and Binance USDⓈ-M. Signs requests; never places orders.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TradeJournal.Core\TradeJournal.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TradeJournal.Exchanges.Tests" />
+  </ItemGroup>
+</Project>
