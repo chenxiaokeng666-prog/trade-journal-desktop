@@ -1,0 +1,148 @@
+<UserControl x:Class="TradeJournal.App.Views.ImportView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+    <StackPanel Margin="28,24,28,28">
+      <TextBlock Text="Import" Style="{StaticResource H1}" />
+      <TextBlock Text="Bring closed trades in from an exchange export or a read-only API key. Importing the same trades again never duplicates them." Style="{StaticResource Dim}" Margin="0,4,0,20" />
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- CSV -->
+        <Border Style="{StaticResource Card}" Margin="0,0,14,0" Padding="20">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon}" Data="{StaticResource IconFile}" Stroke="{DynamicResource Accent}" />
+              <TextBlock Text="CSV export" Style="{StaticResource H2}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <Border x:Name="DropZone" Margin="0,14,0,0" Padding="20,26" CornerRadius="10" BorderThickness="1.5" BorderBrush="{DynamicResource Line}"
+                    Background="{DynamicResource Bg}" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver" DragLeave="OnDragLeave">
+              <StackPanel HorizontalAlignment="Center">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconImport}" Width="34" Height="34" Stroke="{DynamicResource Accent}" />
+                <TextBlock Text="Drop a CSV file here" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,10,0,2" />
+                <TextBlock Text="The format is detected from the header." Style="{StaticResource Dim}" HorizontalAlignment="Center" />
+                <Button Click="OnBrowse" HorizontalAlignment="Center" Margin="0,14,0,0" Padding="14,7" AutomationProperties.Name="Choose a CSV file">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource IconSearch}" Width="14" Height="14" />
+                    <TextBlock Text="Choose file" Margin="8,0,0,0" />
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </Border>
+
+            <TextBlock Text="Supported" Style="{StaticResource Dim}" Margin="0,14,0,6" />
+            <ItemsControl ItemsSource="{Binding Formats}" Focusable="False">
+              <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                  <StackPanel Orientation="Horizontal" Margin="0,2">
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource IconCheck}" Stroke="{DynamicResource Profit}" Width="13" Height="13" />
+                    <TextBlock Text="{Binding}" Margin="8,0,0,0" Foreground="{DynamicResource Text}" />
+                  </StackPanel>
+                </DataTemplate>
+              </ItemsControl.ItemTemplate>
+            </ItemsControl>
+
+            <!-- Preview -->
+            <Border Margin="0,16,0,0" Padding="14" CornerRadius="10" Background="{DynamicResource AccentSoft}"
+                    Visibility="{Binding FileName, Converter={StaticResource Visible}}">
+              <StackPanel>
+                <TextBlock Style="{StaticResource H2}">
+                  <Run Text="{Binding FileName, Mode=OneWay}" />
+                </TextBlock>
+                <TextBlock Style="{StaticResource Dim}" Margin="0,4,0,0">
+                  <Run Text="{Binding FormatName, Mode=OneWay}" /><Run Text=" · " /><Run Text="{Binding PreviewCount, Mode=OneWay}" /><Run Text=" closed trades. " /><Run Text="{Binding PreviewNote, Mode=OneWay}" />
+                </TextBlock>
+                <ItemsControl ItemsSource="{Binding Issues}" Margin="0,8,0,0" Focusable="False" MaxHeight="120">
+                  <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                      <TextBlock Style="{StaticResource Dim}" FontSize="11.5">
+                        <Run Text="row " /><Run Text="{Binding Row, Mode=OneWay}" /><Run Text=": " /><Run Text="{Binding Message, Mode=OneWay}" />
+                      </TextBlock>
+                    </DataTemplate>
+                  </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button Style="{StaticResource Primary}" Command="{Binding CommitCommand}" HorizontalAlignment="Left" Margin="0,12,0,0" AutomationProperties.Name="Import trades">
+                  <StackPanel Orientation="Horizontal">
+                    <Path Style="{StaticResource Icon}" Data="{StaticResource IconCheck}" Stroke="#FF140A04" Width="14" Height="14" />
+                    <TextBlock Margin="8,0,0,0"><Run Text="Import " /><Run Text="{Binding PreviewCount, Mode=OneWay}" /><Run Text=" trades" /></TextBlock>
+                  </StackPanel>
+                </Button>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+
+        <!-- API -->
+        <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon}" Data="{StaticResource IconCloud}" Stroke="{DynamicResource Accent}" />
+              <TextBlock Text="Exchange API (read-only)" Style="{StaticResource H2}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <TextBlock Style="{StaticResource Dim}" Margin="0,8,0,14"
+                       Text="Create a key with read permission only. The journal never places or cancels orders. The key is encrypted with Windows DPAPI for your user account and stored outside the database." />
+
+            <TextBlock Text="Exchange" Style="{StaticResource Dim}" Margin="0,0,0,4" />
+            <ComboBox ItemsSource="{Binding Exchanges}" SelectedItem="{Binding Exchange}" AutomationProperties.Name="Exchange" />
+
+            <TextBlock Text="API key" Style="{StaticResource Dim}" Margin="0,12,0,4" />
+            <Grid>
+              <TextBox Text="{Binding ApiKey, UpdateSourceTrigger=PropertyChanged}" Padding="30,6,8,6" AutomationProperties.Name="API key" />
+              <Path Style="{StaticResource Icon}" Data="{StaticResource IconKey}" Width="14" Height="14" HorizontalAlignment="Left" Margin="10,0,0,0" IsHitTestVisible="False" />
+            </Grid>
+            <TextBlock Text="API secret" Style="{StaticResource Dim}" Margin="0,12,0,4" />
+            <PasswordBox x:Name="Secret" PasswordChanged="OnSecretChanged" AutomationProperties.Name="API secret" />
+
+            <Grid Margin="0,12,0,0">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+              </Grid.ColumnDefinitions>
+              <StackPanel Margin="0,0,10,0">
+                <TextBlock Text="Symbols (Binance needs them)" Style="{StaticResource Dim}" Margin="0,0,0,4" />
+                <TextBox Text="{Binding Symbols, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Symbols" />
+              </StackPanel>
+              <StackPanel Grid.Column="1">
+                <TextBlock Text="Days back" Style="{StaticResource Dim}" Margin="0,0,0,4" />
+                <ComboBox ItemsSource="{Binding DayChoices}" SelectedItem="{Binding Days}" AutomationProperties.Name="Days back" />
+              </StackPanel>
+            </Grid>
+
+            <CheckBox IsChecked="{Binding Remember}" Margin="0,14,0,0" Content="Remember the key on this PC (encrypted)" />
+
+            <Border Style="{StaticResource Pill}" HorizontalAlignment="Left" Margin="0,12,0,0" Background="{DynamicResource ProfitSoft}"
+                    Visibility="{Binding HasSavedKey, Converter={StaticResource Visible}}">
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconShield}" Stroke="{DynamicResource Profit}" Width="13" Height="13" />
+                <TextBlock Text="Encrypted key saved" Margin="6,0,0,0" FontSize="11.5" Foreground="{DynamicResource Profit}" />
+              </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+              <Button Style="{StaticResource Primary}" Command="{Binding FetchCommand}" AutomationProperties.Name="Download history">
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Icon}" Data="{StaticResource IconCloud}" Stroke="#FF140A04" Width="15" Height="15" />
+                  <TextBlock Text="Download history" Margin="8,0,0,0" />
+                </StackPanel>
+              </Button>
+              <Button Command="{Binding CancelFetchCommand}" Margin="10,0,0,0" Padding="14,8" Content="Cancel"
+                      Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" />
+              <Button Command="{Binding ForgetKeyCommand}" Margin="10,0,0,0" Padding="14,8"
+                      Visibility="{Binding HasSavedKey, Converter={StaticResource Visible}}">
+                <StackPanel Orientation="Horizontal">
+                  <Path Style="{StaticResource Icon}" Data="{StaticResource IconTrash}" Width="14" Height="14" />
+                  <TextBlock Text="Forget key" Margin="8,0,0,0" />
+                </StackPanel>
+              </Button>
+            </StackPanel>
+            <ProgressBar IsIndeterminate="True" Height="4" Margin="0,14,0,0" Visibility="{Binding IsBusy, Converter={StaticResource Visible}}" />
+            <TextBlock Text="{Binding Progress}" Style="{StaticResource Dim}" Margin="0,6,0,0" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
