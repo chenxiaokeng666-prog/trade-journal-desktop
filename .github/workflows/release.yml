@@ -1,0 +1,81 @@
+name: Release
+
+# Tag push (v1.2.3) builds and publishes a GitHub Release.
+# Manual run (Actions → Release → Run workflow) builds the same files on any branch and keeps them as
+# workflow artifacts only; nothing is published.
+on:
+  push:
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to stamp into the build (no v prefix)"
+        required: true
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+env:
+  DOTNET_NOLOGO: "1"
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - name: Version
+        id: v
+        shell: bash
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then v="${GITHUB_REF_NAME#v}"; else v="${{ github.event.inputs.version }}"; fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - run: dotnet test TradeJournal.sln -c Release
+      - name: Publish self-contained single-file exe (win-x64)
+        run: >
+          dotnet publish src/TradeJournal.App -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:Version=${{ steps.v.outputs.version }} -o publish
+      - name: Screenshots from the published exe
+        shell: pwsh
+        run: |
+          $p = Start-Process publish/TradeJournal.exe -ArgumentList "--screenshot", "$PWD/shots" -PassThru
+          if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "app did not finish" }
+          if ((Get-ChildItem shots -Filter *.png).Count -ne 8) { throw "missing screenshots" }
+      - name: Installer (Inno Setup, preinstalled on windows-latest)
+        shell: pwsh
+        run: |
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /DAppVersion=${{ steps.v.outputs.version }} /DSourceDir="$PWD\publish" /O"$PWD\dist" installer\TradeJournal.iss
+      - name: Package and checksums
+        shell: pwsh
+        run: |
+          $v = "${{ steps.v.outputs.version }}"
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item publish/TradeJournal.exe "dist/TradeJournal-$v-win-x64.exe"
+          Compress-Archive -Path publish/TradeJournal.exe, LICENSE, README.md -DestinationPath "dist/TradeJournal-$v-win-x64.zip"
+          Get-ChildItem dist -File | Where-Object Name -ne "SHA256SUMS.txt" | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Set-Content -Encoding ascii dist/SHA256SUMS.txt
+          Get-Content dist/SHA256SUMS.txt
+      - name: Release notes from CHANGELOG.md
+        shell: bash
+        run: |
+          v="${{ steps.v.outputs.version }}"
+          awk -v v="$v" '$0 ~ "^## \\[" v "\\]" { on = 1; next } on && /^## \[/ { exit } on { print }' CHANGELOG.md > notes.md
+          test -s notes.md || echo "See CHANGELOG.md" > notes.md
+          printf '\n### Checksums (SHA-256)\n\n```\n%s\n```\n\nThe exe is not code-signed: Windows SmartScreen shows "unknown publisher". Compare the hash above before running it.\n' "$(cat dist/SHA256SUMS.txt)" >> notes.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: trade-journal-${{ steps.v.outputs.version }}
+          path: |
+            dist/*
+            shots/*.png
+            notes.md
+      - uses: softprops/action-gh-release@v2
+        if: github.ref_type == 'tag'
+        with:
+          body_path: notes.md
+          files: dist/*
