@@ -7,7 +7,8 @@
       "src/TradeJournal.Exchanges/TradeJournal.Exchanges.csproj",
       "tests/TradeJournal.Core.Tests/TradeJournal.Core.Tests.csproj",
       "tests/TradeJournal.Data.Tests/TradeJournal.Data.Tests.csproj",
-      "tests/TradeJournal.Exchanges.Tests/TradeJournal.Exchanges.Tests.csproj"
+      "tests/TradeJournal.Exchanges.Tests/TradeJournal.Exchanges.Tests.csproj",
+      "tools/TradeJournal.Preview/TradeJournal.Preview.csproj"
     ]
   }
 }

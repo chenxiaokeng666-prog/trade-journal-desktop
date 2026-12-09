@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <Description>Renders the core's numbers and chart geometry for the demo journal to SVG. Runs on any OS; used for README previews.</Description>
+    <NoWarn>$(NoWarn);CA1303;CA1305;CA1307;CA1310</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TradeJournal.Core\TradeJournal.Core.csproj" />
+  </ItemGroup>
+</Project>
