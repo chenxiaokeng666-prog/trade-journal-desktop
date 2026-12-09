@@ -22,10 +22,21 @@ public class RepositoryTests
         await using var j = await TempJournal.CreateAsync();
         var t = new Trade
         {
-            Source = "s", ExternalId = "1", Symbol = "BTCUSDT", Side = TradeSide.Short,
-            OpenedAt = new DateTimeOffset(2026, 7, 1, 9, 0, 0, 123, TimeSpan.Zero), ClosedAt = new DateTimeOffset(2026, 7, 1, 10, 0, 0, TimeSpan.Zero),
-            Quantity = 0.00012345m, EntryPrice = 64210.123456m, ExitPrice = 64000.5m, GrossPnl = 0.0258765432m, Fees = 0.0000001m,
-            InitialRisk = 12.34m, Mfe = 1.5m, Mae = 0.25m, Notes = "ok",
+            Source = "s",
+            ExternalId = "1",
+            Symbol = "BTCUSDT",
+            Side = TradeSide.Short,
+            OpenedAt = new DateTimeOffset(2026, 7, 1, 9, 0, 0, 123, TimeSpan.Zero),
+            ClosedAt = new DateTimeOffset(2026, 7, 1, 10, 0, 0, TimeSpan.Zero),
+            Quantity = 0.00012345m,
+            EntryPrice = 64210.123456m,
+            ExitPrice = 64000.5m,
+            GrossPnl = 0.0258765432m,
+            Fees = 0.0000001m,
+            InitialRisk = 12.34m,
+            Mfe = 1.5m,
+            Mae = 0.25m,
+            Notes = "ok",
         };
         await j.Trades.AddAsync([t]);
         var back = Assert.Single(await j.Trades.QueryAsync(TradeFilter.All));
@@ -121,7 +132,7 @@ public class RepositoryTests
     }
 
     [Fact]
-    public async Task Updating_a_missing_trade_throws() 
+    public async Task Updating_a_missing_trade_throws()
     {
         await using var j = await TempJournal.CreateAsync();
         await Assert.ThrowsAsync<KeyNotFoundException>(() => j.Trades.UpdateJournalFieldsAsync(Guid.NewGuid(), null, null, null, null, []));
