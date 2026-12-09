@@ -1,0 +1,74 @@
+{
+  "repository": "stanisic-dev/trade-journal-desktop",
+  "labels": [
+    { "name": "core", "color": "1f6feb", "description": "Model, statistics, chart math (TradeJournal.Core)" },
+    { "name": "import", "color": "bf4b8a", "description": "CSV formats and exchange downloads" },
+    { "name": "data", "color": "8957e5", "description": "SQLite schema, migrations, attachments" },
+    { "name": "ui", "color": "3fb950", "description": "WPF views, themes, accessibility" },
+    { "name": "security", "color": "d29922", "description": "API keys, DPAPI, file handling" },
+    { "name": "release", "color": "f85149", "description": "Publishing, installer, signing" },
+    { "name": "docs", "color": "6e7681", "description": "README, ADRs, guides" },
+    { "name": "good first issue", "color": "7ee787", "description": "Small and well defined" }
+  ],
+  "milestones": [
+    { "title": "v1.1 — More sources", "description": "OKX API, Bybit spot, MEXC and Bitget CSV, a mapping dialog for unknown CSVs." },
+    { "title": "v1.2 — Review workflow", "description": "Weekly review page, playbooks, rule checks against tags." },
+    { "title": "v2.0 — Trusted builds", "description": "Code signing, auto-update, a second shell on Avalonia." }
+  ],
+  "issues": [
+    {
+      "title": "OKX read-only API download for position history",
+      "milestone": "v1.1 — More sources",
+      "labels": ["import"],
+      "body": "Add `OkxHistory : IExchangeHistory` using `GET /api/v5/account/positions-history` (OK-ACCESS-SIGN = base64 HMAC of ts+method+path+body). Same 7-day windows and paging tests as Bybit, with a fake handler."
+    },
+    {
+      "title": "Column mapping dialog for CSVs the importers do not recognise",
+      "milestone": "v1.1 — More sources",
+      "labels": ["import", "ui"],
+      "body": "When no importer matches, show the header and let the user map columns to the generic format. Save the mapping per header hash so the next file of the same shape imports directly."
+    },
+    {
+      "title": "MEXC and Bitget futures CSV importers",
+      "milestone": "v1.1 — More sources",
+      "labels": ["import", "good first issue"],
+      "body": "Fixtures in the exchanges' column layout with invented values, an importer each, detection order tests. See docs/import-formats.md for the pattern."
+    },
+    {
+      "title": "Bybit spot trade history through the position builder",
+      "milestone": "v1.1 — More sources",
+      "labels": ["import", "core"],
+      "body": "Spot fills have no realised P&L column; feed them to PositionBuilder like Binance fills. Fee in base coin must be converted at the fill price."
+    },
+    {
+      "title": "Weekly review page",
+      "milestone": "v1.2 — Review workflow",
+      "labels": ["ui", "core"],
+      "body": "One page per ISO week: summary vs the previous four weeks, the three biggest losers with their notes and screenshots, untagged trades. Export to Markdown."
+    },
+    {
+      "title": "Playbooks: named setups with rules, and a check of each trade against them",
+      "milestone": "v1.2 — Review workflow",
+      "labels": ["core", "ui"],
+      "body": "A playbook is a tag plus rules (max risk, allowed sessions, minimum R target). Show which trades broke which rule and what the journal looks like without them."
+    },
+    {
+      "title": "Sign the exe and installer",
+      "milestone": "v2.0 — Trusted builds",
+      "labels": ["release", "security"],
+      "body": "Add Azure Trusted Signing (or a certificate in a secret) to release.yml after publish. SmartScreen reputation still needs downloads; update the README section."
+    },
+    {
+      "title": "Auto-update from GitHub Releases",
+      "milestone": "v2.0 — Trusted builds",
+      "labels": ["release"],
+      "body": "Check the latest release on start (opt-in), verify SHA256SUMS before replacing the exe. Never update silently."
+    },
+    {
+      "title": "Avalonia shell that reuses Core, Data and Exchanges",
+      "milestone": "v2.0 — Trusted builds",
+      "labels": ["ui"],
+      "body": "Proof of concept for macOS/Linux: dashboard and trade list only. A secret store per OS (Keychain, libsecret)."
+    }
+  ]
+}
