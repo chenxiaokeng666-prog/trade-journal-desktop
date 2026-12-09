@@ -1,0 +1,121 @@
+<UserControl x:Class="TradeJournal.App.Views.DashboardView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:TradeJournal.App.Controls"
+             xmlns:vm="clr-namespace:TradeJournal.App.ViewModels">
+  <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+    <StackPanel Margin="28,24,28,28">
+      <!-- Header with filters -->
+      <DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Left">
+          <TextBlock Text="Dashboard" Style="{StaticResource H1}" />
+          <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <ComboBox ItemsSource="{Binding Symbols}" SelectedItem="{Binding Symbol}" Width="140" Margin="0,0,8,0" AutomationProperties.Name="Symbol filter" ToolTip="Symbol" />
+          <ComboBox ItemsSource="{Binding TagNames}" SelectedItem="{Binding Tag}" Width="150" Margin="0,0,8,0" AutomationProperties.Name="Tag filter" ToolTip="Tag" />
+          <Border Style="{StaticResource Card}" Padding="3" CornerRadius="9">
+            <StackPanel Orientation="Horizontal">
+              <RadioButton Style="{StaticResource Segment}" Content="All" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=All}" />
+              <RadioButton Style="{StaticResource Segment}" Content="90 d" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=Days90}" />
+              <RadioButton Style="{StaticResource Segment}" Content="30 d" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=Days30}" />
+              <RadioButton Style="{StaticResource Segment}" Content="7 d" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=Days7}" />
+            </StackPanel>
+          </Border>
+          <Button Command="{Binding ClearFiltersCommand}" Margin="8,0,0,0" Padding="10,7" ToolTip="Clear filters" AutomationProperties.Name="Clear filters">
+            <Path Style="{StaticResource Icon}" Data="{StaticResource IconClose}" Width="14" Height="14" />
+          </Button>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Empty state -->
+      <Border Style="{StaticResource Card}" Margin="0,22,0,0" Padding="32" Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}">
+        <StackPanel HorizontalAlignment="Center">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource IconImport}" Width="40" Height="40" Stroke="{DynamicResource Accent}" />
+          <TextBlock Text="Nothing to show yet" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,12,0,4" />
+          <TextBlock Text="Import a CSV export from Binance, Bybit or OKX, or download your history with a read-only API key." Style="{StaticResource Dim}" TextAlignment="Center" MaxWidth="420" />
+        </StackPanel>
+      </Border>
+
+      <StackPanel Visibility="{Binding IsEmpty, Converter={StaticResource Visible}, ConverterParameter=invert}">
+        <!-- KPI tiles -->
+        <ItemsControl ItemsSource="{Binding Tiles}" Margin="0,22,0,0" Focusable="False">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate DataType="{x:Type vm:Tile}">
+              <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+                <Grid>
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                  </Grid.ColumnDefinitions>
+                  <Border Width="40" Height="40" CornerRadius="11" Background="{DynamicResource AccentSoft}" VerticalAlignment="Top">
+                    <Path Style="{StaticResource Icon}" Data="{Binding Icon, Converter={StaticResource IconOf}}" Stroke="{DynamicResource Accent}" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="14,0,0,0">
+                    <TextBlock Text="{Binding Label}" Style="{StaticResource Dim}" />
+                    <TextBlock Text="{Binding Value}" Style="{StaticResource Big}" Foreground="{Binding Tone, Converter={StaticResource Tone}}" Margin="0,2,0,2" />
+                    <TextBlock Text="{Binding Note}" Style="{StaticResource Dim}" FontSize="11.5" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                  </StackPanel>
+                </Grid>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Equity curve -->
+        <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+          <StackPanel>
+            <StackPanel Orientation="Horizontal">
+              <Path Style="{StaticResource Icon}" Data="{StaticResource IconPnl}" Stroke="{DynamicResource Accent}" />
+              <TextBlock Text="Equity curve" Style="{StaticResource H2}" Margin="10,0,0,0" VerticalAlignment="Center" />
+              <TextBlock Text="cumulative net P&amp;L after fees" Style="{StaticResource Dim}" Margin="10,0,0,0" VerticalAlignment="Center" />
+            </StackPanel>
+            <c:EquityChart Points="{Binding Equity}" Height="260" Margin="0,12,0,0"
+                           TextBrush="{DynamicResource TextDim}" GridBrush="{DynamicResource Grid}" ProfitBrush="{DynamicResource Profit}" LossBrush="{DynamicResource Loss}" AccentBrush="{DynamicResource Accent}" />
+          </StackPanel>
+        </Border>
+
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="3*" />
+            <ColumnDefinition Width="2*" />
+          </Grid.ColumnDefinitions>
+          <!-- Breakdown -->
+          <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+            <StackPanel>
+              <DockPanel>
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
+                  <Path Style="{StaticResource Icon}" Data="{StaticResource IconCalendar}" Stroke="{DynamicResource Accent}" />
+                  <TextBlock Text="Breakdown" Style="{StaticResource H2}" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                  <RadioButton Style="{StaticResource Segment}" Content="Symbol" IsChecked="{Binding Breakdown, Converter={StaticResource EnumBool}, ConverterParameter=Symbol}" />
+                  <RadioButton Style="{StaticResource Segment}" Content="Weekday" IsChecked="{Binding Breakdown, Converter={StaticResource EnumBool}, ConverterParameter=Weekday}" />
+                  <RadioButton Style="{StaticResource Segment}" Content="Hour" IsChecked="{Binding Breakdown, Converter={StaticResource EnumBool}, ConverterParameter=Hour}" />
+                  <RadioButton Style="{StaticResource Segment}" Content="Tag" IsChecked="{Binding Breakdown, Converter={StaticResource EnumBool}, ConverterParameter=Tag}" />
+                  <RadioButton Style="{StaticResource Segment}" Content="Side" IsChecked="{Binding Breakdown, Converter={StaticResource EnumBool}, ConverterParameter=Side}" />
+                </StackPanel>
+              </DockPanel>
+              <TextBlock Text="net P&amp;L · trades · win rate" Style="{StaticResource Dim}" HorizontalAlignment="Right" Margin="0,10,0,6" FontSize="11" />
+              <c:BarList Rows="{Binding Rows}" TextBrush="{DynamicResource Text}" GridBrush="{DynamicResource Line}" ProfitBrush="{DynamicResource Profit}" LossBrush="{DynamicResource Loss}" />
+            </StackPanel>
+          </Border>
+          <!-- R distribution -->
+          <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,14,14">
+            <StackPanel>
+              <StackPanel Orientation="Horizontal">
+                <Path Style="{StaticResource Icon}" Data="{StaticResource IconScale}" Stroke="{DynamicResource Accent}" />
+                <TextBlock Text="Results in R" Style="{StaticResource H2}" Margin="10,0,0,0" VerticalAlignment="Center" />
+              </StackPanel>
+              <TextBlock Text="Net P&amp;L divided by the risk you set for the trade, in 0.5 R buckets. Tails are clamped at ±3 R." Style="{StaticResource Dim}" Margin="0,8,0,12" />
+              <c:RHistogram Buckets="{Binding Distribution}" Height="200" TextBrush="{DynamicResource TextDim}" ProfitBrush="{DynamicResource Profit}" LossBrush="{DynamicResource Loss}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
