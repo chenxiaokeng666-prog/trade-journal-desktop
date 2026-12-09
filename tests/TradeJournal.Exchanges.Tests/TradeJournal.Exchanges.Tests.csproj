@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TradeJournal.Exchanges\TradeJournal.Exchanges.csproj" />
+  </ItemGroup>
+</Project>
