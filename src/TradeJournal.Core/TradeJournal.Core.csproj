@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <RootNamespace>TradeJournal.Core</RootNamespace>
+    <Description>Domain model, CSV importers, position builder, statistics and chart geometry. No I/O beyond streams.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="TradeJournal.Core.Tests" />
+  </ItemGroup>
+</Project>
