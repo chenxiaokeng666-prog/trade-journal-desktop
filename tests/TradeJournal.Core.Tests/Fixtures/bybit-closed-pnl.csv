@@ -1,0 +1,4 @@
+"Contracts","Closing Direction","Qty","Entry Price","Exit Price","Closed P&L","Exit Type","Trade Time(UTC+0)","Order ID"
+"BTCUSDT","Close Long","0.050","64210.5","65102.0","42.91","Trade","2026-07-04 12:01:44","5f1e-0001"
+"ETHUSDT","Close Short","1.20","3510.20","3528.10","-23.84","Trade","2026-07-04 15:30:02","5f1e-0002"
+"SOLUSDT","Close Long","","151.2","149.9","-4.10","StopLoss","2026-07-05 03:12:00","5f1e-0003"

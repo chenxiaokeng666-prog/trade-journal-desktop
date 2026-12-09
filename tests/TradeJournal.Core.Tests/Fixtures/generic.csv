@@ -1,0 +1,4 @@
+id,symbol,side,opened_at,closed_at,qty,entry,exit,fees,risk,mfe,mae,tags,notes
+g1,AAPL,long,2026-07-08T13:30:00Z,2026-07-08T15:00:00Z,50,210.00,214.00,2,100,260,40,breakout; A+ Setup,"Clean break of the morning range, ""held"" well"
+g2,EURUSD,short,2026-07-09 07:00:00,2026-07-09 09:30:00,10000,1.0850,1.0870,3,50,15,30,fade|FOMO,
+g3,ES,long,2026-07-10 14:00:00,2026-07-10 13:00:00,1,5000,5010,0,,,,,closes before it opens
