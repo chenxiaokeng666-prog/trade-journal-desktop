@@ -69,6 +69,10 @@ jobs:
       - name: Launch the app and render every page in both themes
         shell: pwsh
         run: |
+          # The runner desktop is 1024x768 and Windows keeps windows inside the screen; give it room for 1440x900.
+          try { Set-DisplayResolution -Width 1920 -Height 1080 -Force -ErrorAction Stop } catch { Write-Host "display resolution unchanged: $_" }
+          Add-Type -AssemblyName System.Windows.Forms
+          Write-Host "screen: $([System.Windows.Forms.Screen]::PrimaryScreen.Bounds)"
           $exe = "src/TradeJournal.App/bin/Release/net9.0-windows/TradeJournal.exe"
           $p = Start-Process $exe -ArgumentList "--screenshot", "$PWD/shots" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "app did not finish within 120 s" }
