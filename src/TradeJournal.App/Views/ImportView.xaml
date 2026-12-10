@@ -12,7 +12,7 @@
         </Grid.ColumnDefinitions>
 
         <!-- CSV -->
-        <Border Style="{StaticResource Card}" Margin="0,0,14,0" Padding="20">
+        <Border Style="{StaticResource CardPanel}" Margin="0,0,14,0" Padding="20">
           <StackPanel>
             <StackPanel Orientation="Horizontal">
               <Path Style="{StaticResource Icon}" Data="{StaticResource IconFile}" Stroke="{DynamicResource Accent}" />
@@ -76,7 +76,7 @@
         </Border>
 
         <!-- API -->
-        <Border Grid.Column="1" Style="{StaticResource Card}" Padding="20">
+        <Border Grid.Column="1" Style="{StaticResource CardPanel}" Padding="20">
           <StackPanel>
             <StackPanel Orientation="Horizontal">
               <Path Style="{StaticResource Icon}" Data="{StaticResource IconCloud}" Stroke="{DynamicResource Accent}" />

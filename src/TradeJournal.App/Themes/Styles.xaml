@@ -15,7 +15,8 @@
     <Setter Property="SnapsToDevicePixels" Value="True" />
   </Style>
 
-  <Style x:Key="Card" TargetType="Border">
+  <!-- Not "Card": that key is the card brush in Dark.xaml/Light.xaml, which are merged later and would win the lookup. -->
+  <Style x:Key="CardPanel" TargetType="Border">
     <Setter Property="Background" Value="{DynamicResource Card}" />
     <Setter Property="BorderBrush" Value="{DynamicResource Line}" />
     <Setter Property="BorderThickness" Value="1" />

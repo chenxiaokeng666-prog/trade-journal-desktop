@@ -26,7 +26,7 @@
     </DockPanel>
 
     <!-- Trade list -->
-    <Border Grid.Row="1" Style="{StaticResource Card}" Padding="0" Margin="0,0,16,0">
+    <Border Grid.Row="1" Style="{StaticResource CardPanel}" Padding="0" Margin="0,0,16,0">
       <DataGrid ItemsSource="{Binding Rows}" SelectedItem="{Binding Selected}" AutoGenerateColumns="False" IsReadOnly="True"
                 HeadersVisibility="Column" GridLinesVisibility="Horizontal" SelectionMode="Single" BorderThickness="0"
                 Background="Transparent" RowBackground="Transparent" AlternatingRowBackground="Transparent"
@@ -68,7 +68,7 @@
     </Border>
 
     <!-- Detail pane -->
-    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource Card}" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver"
+    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardPanel}" AllowDrop="True" Drop="OnDrop" DragOver="OnDragOver"
             Visibility="{Binding HasSelection, Converter={StaticResource Visible}}">
       <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
         <StackPanel DataContext="{Binding}">

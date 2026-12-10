@@ -6,7 +6,7 @@
       <TextBlock Text="Settings" Style="{StaticResource H1}" />
       <TextBlock Text="Saved on this PC next to the journal." Style="{StaticResource Dim}" Margin="0,4,0,20" />
 
-      <Border Style="{StaticResource Card}" Padding="20" Margin="0,0,0,14">
+      <Border Style="{StaticResource CardPanel}" Padding="20" Margin="0,0,0,14">
         <StackPanel>
           <StackPanel Orientation="Horizontal">
             <Path Style="{StaticResource Icon}" Data="{StaticResource IconMoon}" Stroke="{DynamicResource Accent}" />
@@ -17,7 +17,7 @@
         </StackPanel>
       </Border>
 
-      <Border Style="{StaticResource Card}" Padding="20" Margin="0,0,0,14">
+      <Border Style="{StaticResource CardPanel}" Padding="20" Margin="0,0,0,14">
         <StackPanel>
           <StackPanel Orientation="Horizontal">
             <Path Style="{StaticResource Icon}" Data="{StaticResource IconClock}" Stroke="{DynamicResource Accent}" />
@@ -30,7 +30,7 @@
         </StackPanel>
       </Border>
 
-      <Border Style="{StaticResource Card}" Padding="20">
+      <Border Style="{StaticResource CardPanel}" Padding="20">
         <StackPanel>
           <StackPanel Orientation="Horizontal">
             <Path Style="{StaticResource Icon}" Data="{StaticResource IconShield}" Stroke="{DynamicResource Accent}" />

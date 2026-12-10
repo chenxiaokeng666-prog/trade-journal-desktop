@@ -14,7 +14,7 @@
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <ComboBox ItemsSource="{Binding Symbols}" SelectedItem="{Binding Symbol}" Width="140" Margin="0,0,8,0" AutomationProperties.Name="Symbol filter" ToolTip="Symbol" />
           <ComboBox ItemsSource="{Binding TagNames}" SelectedItem="{Binding Tag}" Width="150" Margin="0,0,8,0" AutomationProperties.Name="Tag filter" ToolTip="Tag" />
-          <Border Style="{StaticResource Card}" Padding="3" CornerRadius="9">
+          <Border Style="{StaticResource CardPanel}" Padding="3" CornerRadius="9">
             <StackPanel Orientation="Horizontal">
               <RadioButton Style="{StaticResource Segment}" Content="All" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=All}" />
               <RadioButton Style="{StaticResource Segment}" Content="90 d" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=Days90}" />
@@ -29,7 +29,7 @@
       </DockPanel>
 
       <!-- Empty state -->
-      <Border Style="{StaticResource Card}" Margin="0,22,0,0" Padding="32" Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}">
+      <Border Style="{StaticResource CardPanel}" Margin="0,22,0,0" Padding="32" Visibility="{Binding IsEmpty, Converter={StaticResource Visible}}">
         <StackPanel HorizontalAlignment="Center">
           <Path Style="{StaticResource Icon}" Data="{StaticResource IconImport}" Width="40" Height="40" Stroke="{DynamicResource Accent}" />
           <TextBlock Text="Nothing to show yet" Style="{StaticResource H2}" HorizontalAlignment="Center" Margin="0,12,0,4" />
@@ -45,7 +45,7 @@
           </ItemsControl.ItemsPanel>
           <ItemsControl.ItemTemplate>
             <DataTemplate DataType="{x:Type vm:Tile}">
-              <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+              <Border Style="{StaticResource CardPanel}" Margin="0,0,14,14">
                 <Grid>
                   <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="Auto" />
@@ -66,7 +66,7 @@
         </ItemsControl>
 
         <!-- Equity curve -->
-        <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+        <Border Style="{StaticResource CardPanel}" Margin="0,0,14,14">
           <StackPanel>
             <StackPanel Orientation="Horizontal">
               <Path Style="{StaticResource Icon}" Data="{StaticResource IconPnl}" Stroke="{DynamicResource Accent}" />
@@ -84,7 +84,7 @@
             <ColumnDefinition Width="2*" />
           </Grid.ColumnDefinitions>
           <!-- Breakdown -->
-          <Border Style="{StaticResource Card}" Margin="0,0,14,14">
+          <Border Style="{StaticResource CardPanel}" Margin="0,0,14,14">
             <StackPanel>
               <DockPanel>
                 <StackPanel Orientation="Horizontal" DockPanel.Dock="Left">
@@ -104,7 +104,7 @@
             </StackPanel>
           </Border>
           <!-- R distribution -->
-          <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,14,14">
+          <Border Grid.Column="1" Style="{StaticResource CardPanel}" Margin="0,0,14,14">
             <StackPanel>
               <StackPanel Orientation="Horizontal">
                 <Path Style="{StaticResource Icon}" Data="{StaticResource IconScale}" Stroke="{DynamicResource Accent}" />

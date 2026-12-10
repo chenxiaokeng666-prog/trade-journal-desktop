@@ -57,7 +57,7 @@
     <ItemsControl Grid.Column="1" ItemsSource="{Binding Notifier.Toasts}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,24,24" Focusable="False">
       <ItemsControl.ItemTemplate>
         <DataTemplate DataType="{x:Type vm:ToastViewModel}">
-          <Border Style="{StaticResource Card}" Margin="0,8,0,0" Padding="14,10" MaxWidth="420">
+          <Border Style="{StaticResource CardPanel}" Margin="0,8,0,0" Padding="14,10" MaxWidth="420">
             <StackPanel Orientation="Horizontal">
               <Path x:Name="Ic" Style="{StaticResource Icon}" Data="{StaticResource IconCheck}" Stroke="{DynamicResource Profit}" />
               <TextBlock Text="{Binding Text}" Margin="10,0,0,0" TextWrapping="Wrap" MaxWidth="360" Foreground="{DynamicResource Text}" VerticalAlignment="Center" />
@@ -79,7 +79,7 @@
     <!-- Confirmation dialog: an overlay, never a MessageBox. -->
     <Grid Grid.ColumnSpan="2" Background="{DynamicResource Overlay}"
           Visibility="{Binding Notifier.Dialog, Converter={StaticResource Visible}}">
-      <Border Style="{StaticResource Card}" Width="440" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center"
+      <Border Style="{StaticResource CardPanel}" Width="440" Padding="24" HorizontalAlignment="Center" VerticalAlignment="Center"
               DataContext="{Binding Notifier.Dialog}" KeyboardNavigation.TabNavigation="Cycle" x:Name="DialogCard">
         <Border.InputBindings>
           <KeyBinding Key="Escape" Command="{Binding CancelCommand}" />
