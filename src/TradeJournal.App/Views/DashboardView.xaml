@@ -12,8 +12,38 @@
           <TextBlock Text="{Binding Subtitle}" Style="{StaticResource Dim}" Margin="0,4,0,0" />
         </StackPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-          <ComboBox ItemsSource="{Binding Symbols}" SelectedItem="{Binding Symbol}" Width="140" Margin="0,0,8,0" AutomationProperties.Name="Symbol filter" ToolTip="Symbol" />
-          <ComboBox ItemsSource="{Binding TagNames}" SelectedItem="{Binding Tag}" Width="150" Margin="0,0,8,0" AutomationProperties.Name="Tag filter" ToolTip="Tag" />
+          <Grid Margin="0,0,8,0">
+            <ComboBox ItemsSource="{Binding Symbols}" SelectedItem="{Binding Symbol}" Width="140" AutomationProperties.Name="Symbol filter" ToolTip="Symbol" />
+            <!-- null = no filter; say so instead of an empty box -->
+            <TextBlock Text="All symbols" IsHitTestVisible="False" Margin="10,0,28,0" VerticalAlignment="Center" Foreground="{DynamicResource TextDim}">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Symbol}" Value="{x:Null}">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
+          <Grid Margin="0,0,8,0">
+            <ComboBox ItemsSource="{Binding TagNames}" SelectedItem="{Binding Tag}" Width="150" AutomationProperties.Name="Tag filter" ToolTip="Tag" />
+            <!-- null = no filter; say so instead of an empty box -->
+            <TextBlock Text="All tags" IsHitTestVisible="False" Margin="10,0,28,0" VerticalAlignment="Center" Foreground="{DynamicResource TextDim}">
+              <TextBlock.Style>
+                <Style TargetType="TextBlock">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <DataTrigger Binding="{Binding Tag}" Value="{x:Null}">
+                      <Setter Property="Visibility" Value="Visible" />
+                    </DataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
           <Border Style="{StaticResource CardPanel}" Padding="3" CornerRadius="9">
             <StackPanel Orientation="Horizontal">
               <RadioButton Style="{StaticResource Segment}" Content="All" IsChecked="{Binding Period, Converter={StaticResource EnumBool}, ConverterParameter=All}" />
