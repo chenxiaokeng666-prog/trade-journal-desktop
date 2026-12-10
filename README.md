@@ -14,11 +14,10 @@ win rate, profit factor, expectancy in money and in R, drawdown, and the same nu
 tag and side. Each trade carries tags, notes, the risk you took, MFE/MAE and screenshots. Everything stays in one
 SQLite file on your machine.
 
-![Report computed by TradeJournal.Core from the bundled demo journal (rendered to SVG by tools/TradeJournal.Preview — not a screenshot of the window)](docs/media/core-report-dark.png)
+![Trade Journal on Windows: dashboard, trades, import and settings in dark and light theme (screenshots of the real window, taken by CI)](docs/media/hero.gif)
 
-<sub>The image above is drawn by the preview tool from the same core library and demo data the app uses, so it runs
-on any OS. Screenshots of the WPF window itself are produced by CI on `windows-latest` (see
-[Screenshots](#screenshots)).</sub>
+<sub>Every frame is the real WPF window, rendered by the `--screenshot` mode of the released exe on `windows-latest`
+with the bundled demo journal (invented trades). See [Screenshots](#screenshots).</sub>
 
 ## Background
 
@@ -77,6 +76,16 @@ The `windows-app` CI job builds the exe and starts it with `--screenshot shots`:
 demo data, renders Dashboard, Trades, Import and Settings in dark and light theme at 1440 × 900 and exits. The eight
 PNGs are the `app-screenshots` artifact of each run (and of each release). `tools/make-hero.sh <folder>` copies them to
 `docs/media/app-*.png` and builds `hero.gif` / `hero.mp4` for this page.
+
+| dark | light |
+| --- | --- |
+| ![Dashboard, dark](docs/media/app-dashboard-dark.png) | ![Dashboard, light](docs/media/app-dashboard-light.png) |
+| ![Trades, dark](docs/media/app-trades-dark.png) | ![Trades, light](docs/media/app-trades-light.png) |
+| ![Import, dark](docs/media/app-import-dark.png) | ![Import, light](docs/media/app-import-light.png) |
+| ![Settings, dark](docs/media/app-settings-dark.png) | ![Settings, light](docs/media/app-settings-light.png) |
+
+The same statistics, computed by `TradeJournal.Core` and drawn to SVG by `tools/TradeJournal.Preview` (runs on any
+OS, used by the Linux CI job):
 
 | core report, dark | core report, light |
 | --- | --- |
