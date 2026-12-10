@@ -23,6 +23,46 @@ public partial class App : Application
     {
         base.OnStartup(e);
         var args = CommandLine.Parse(e.Args);
+        if (args.Screenshot is null)
+        {
+            await StartAsync(args);
+            return;
+        }
+
+        // Unattended screenshot run (CI): any failure must leave a readable trace and a non-zero exit code
+        // instead of a silent crash dialog nobody can see.
+        DispatcherUnhandledException += (_, ev) =>
+        {
+            ReportScreenshotFailure(args.Screenshot, ev.Exception);
+            ev.Handled = true;
+        };
+        try
+        {
+            await StartAsync(args);
+        }
+        catch (Exception ex)
+        {
+            ReportScreenshotFailure(args.Screenshot, ex);
+        }
+    }
+
+    private void ReportScreenshotFailure(string folder, Exception ex)
+    {
+        try
+        {
+            Directory.CreateDirectory(folder);
+            File.WriteAllText(Path.Combine(folder, "error.txt"), ex.ToString());
+        }
+        catch (IOException)
+        {
+            // The exit code below still reports the failure.
+        }
+
+        Shutdown(3);
+    }
+
+    private async Task StartAsync(CommandLine args)
+    {
         var screenshot = args.Screenshot is not null;
         var paths = new AppPaths(screenshot ? Path.Combine(Path.GetTempPath(), "TradeJournal-shots-" + Guid.NewGuid().ToString("N")) : args.DataFolder);
 
@@ -38,6 +78,11 @@ public partial class App : Application
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Microsoft.Data.Sqlite.SqliteException)
         {
+            if (screenshot)
+            {
+                throw;
+            }
+
             new StartupErrorWindow(paths.Database, ex.Message).Show();
             return;
         }

@@ -2,13 +2,13 @@
   "solution": {
     "path": "TradeJournal.sln",
     "projects": [
-      "src/TradeJournal.Core/TradeJournal.Core.csproj",
-      "src/TradeJournal.Data/TradeJournal.Data.csproj",
-      "src/TradeJournal.Exchanges/TradeJournal.Exchanges.csproj",
-      "tests/TradeJournal.Core.Tests/TradeJournal.Core.Tests.csproj",
-      "tests/TradeJournal.Data.Tests/TradeJournal.Data.Tests.csproj",
-      "tests/TradeJournal.Exchanges.Tests/TradeJournal.Exchanges.Tests.csproj",
-      "tools/TradeJournal.Preview/TradeJournal.Preview.csproj"
+      "src\\TradeJournal.Core\\TradeJournal.Core.csproj",
+      "src\\TradeJournal.Data\\TradeJournal.Data.csproj",
+      "src\\TradeJournal.Exchanges\\TradeJournal.Exchanges.csproj",
+      "tests\\TradeJournal.Core.Tests\\TradeJournal.Core.Tests.csproj",
+      "tests\\TradeJournal.Data.Tests\\TradeJournal.Data.Tests.csproj",
+      "tests\\TradeJournal.Exchanges.Tests\\TradeJournal.Exchanges.Tests.csproj",
+      "tools\\TradeJournal.Preview\\TradeJournal.Preview.csproj"
     ]
   }
 }

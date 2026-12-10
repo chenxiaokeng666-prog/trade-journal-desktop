@@ -44,6 +44,8 @@ jobs:
         run: |
           $p = Start-Process publish/TradeJournal.exe -ArgumentList "--screenshot", "$PWD/shots" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "app did not finish" }
+          if (Test-Path shots/error.txt) { Get-Content shots/error.txt }
+          if ($p.ExitCode -ne 0) { throw "app exited with code $($p.ExitCode)" }
           if ((Get-ChildItem shots -Filter *.png).Count -ne 8) { throw "missing screenshots" }
       - name: Installer (Inno Setup, preinstalled on windows-latest)
         shell: pwsh

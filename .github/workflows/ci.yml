@@ -72,6 +72,8 @@ jobs:
           $exe = "src/TradeJournal.App/bin/Release/net9.0-windows/TradeJournal.exe"
           $p = Start-Process $exe -ArgumentList "--screenshot", "$PWD/shots" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "app did not finish within 120 s" }
+          if (Test-Path shots/error.txt) { Get-Content shots/error.txt }
+          if ($p.ExitCode -ne 0) { throw "app exited with code $($p.ExitCode)" }
           $files = Get-ChildItem shots -Filter *.png
           $files | Format-Table Name, Length
           if ($files.Count -ne 8) { throw "expected 8 screenshots, got $($files.Count)" }
